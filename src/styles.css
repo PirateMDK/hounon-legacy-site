@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cinzel+Decorative:wght@400;700;900&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap");
 
 @import "tailwindcss" source(none);
 @source "../src";
@@ -38,7 +38,8 @@
   --color-sand: var(--sand);
 
   --font-display: "Cinzel Decorative", serif;
-  --font-serif-italic: "Cormorant Garamond", serif;
+  --font-label: "Cinzel", "Cinzel Decorative", serif;
+  --font-serif-italic: "EB Garamond", serif;
   --font-body: "EB Garamond", serif;
 }
 
@@ -71,7 +72,7 @@
   --ochre: oklch(0.62 0.13 55);
   --earth-red: oklch(0.45 0.18 25);
   --ivory: oklch(0.93 0.04 80);
-  --sand: oklch(0.75 0.06 75);
+  --sand: oklch(0.83 0.06 78);
 
   --shadow-gold: 0 0 40px oklch(0.78 0.13 80 / 0.35);
   --shadow-glow-red: 0 0 60px oklch(0.45 0.18 25 / 0.4);
@@ -97,8 +98,9 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-body);
-    font-size: 1.05rem;
-    line-height: 1.65;
+    font-size: 1.15rem;
+    line-height: 1.7;
+    font-weight: 500;
     position: relative;
     min-height: 100vh;
   }
@@ -134,6 +136,7 @@
   .font-italic-serif {
     font-family: var(--font-serif-italic);
     font-style: italic;
+    font-weight: 500;
   }
 }
 
@@ -156,11 +159,11 @@
     background: var(--gradient-gold);
     color: oklch(0.13 0.012 60);
     padding: 0.85rem 2rem;
-    font-family: var(--font-display);
+    font-family: var(--font-label);
     font-weight: 700;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    font-size: 0.85rem;
+    font-size: 0.9rem;
     border-radius: 2px;
     transition: all 0.3s ease;
     display: inline-flex;
@@ -180,11 +183,11 @@
     background: transparent;
     color: var(--color-gold);
     padding: 0.85rem 2rem;
-    font-family: var(--font-display);
+    font-family: var(--font-label);
     font-weight: 700;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    font-size: 0.85rem;
+    font-size: 0.9rem;
     border-radius: 2px;
     border: 1px solid oklch(0.78 0.13 80 / 0.6);
     transition: all 0.3s ease;
@@ -368,11 +371,13 @@
 
   .nav-link {
     color: var(--color-sand);
-    font-family: var(--font-display);
-    font-size: 0.78rem;
-    letter-spacing: 0.08em;
+    font-family: var(--font-label);
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    padding: 0.5rem 0.85rem;
+    white-space: nowrap;
+    padding: 0.5rem 0.6rem;
     transition: color 0.3s ease;
     position: relative;
   }
@@ -439,4 +444,100 @@ img {
 }
 video {
   pointer-events: auto;
+}
+
+/* ------------------------------------------------------------------
+   Lisibilité des textes sur le site public (hors espace admin)
+   Ces règles sont volontairement hors des @layer pour passer devant
+   les classes Tailwind text-xs / text-sm.
+------------------------------------------------------------------- */
+.site-public main .text-xs {
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+.site-public main .text-sm {
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+.site-public main [class~="text-ivory/80"] {
+  color: oklch(0.95 0.035 80);
+}
+.site-public footer .text-sm {
+  font-size: 1rem;
+}
+.site-public footer .text-xs {
+  font-size: 0.9rem;
+}
+
+/* ------------------------------------------------------------------
+   Message défilant de saison (Joyeux Noël / Bonne année)
+------------------------------------------------------------------- */
+.season-ticker {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(90deg, oklch(0.27 0.09 25), oklch(0.2 0.06 25), oklch(0.27 0.09 25));
+  border-top: 1px solid oklch(0.78 0.13 80 / 0.45);
+  border-bottom: 1px solid oklch(0.78 0.13 80 / 0.45);
+  color: var(--color-gold);
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.season-ticker__track {
+  display: flex;
+  width: max-content;
+  animation: seasonTicker 38s linear infinite;
+}
+.season-ticker:hover .season-ticker__track {
+  animation-play-state: paused;
+}
+.season-ticker__group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+.season-ticker__item {
+  padding: 0.6rem 0;
+}
+.season-ticker__sep {
+  padding: 0 1.75rem;
+  color: oklch(0.78 0.13 80 / 0.7);
+}
+@keyframes seasonTicker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Pour les personnes qui désactivent les animations : message fixe, centré, une seule fois */
+  .season-ticker__track {
+    animation: none;
+    width: 100%;
+    justify-content: center;
+  }
+  .season-ticker__group[aria-hidden="true"] {
+    display: none;
+  }
+  .season-ticker__group {
+    flex-shrink: 1;
+    min-width: 0;
+    justify-content: center;
+  }
+  .season-ticker__group > span:nth-child(n + 2) {
+    display: none;
+  }
+  .season-ticker__group > span {
+    white-space: normal;
+    text-align: center;
+    padding: 0 1rem;
+  }
+  .season-ticker__sep {
+    display: none;
+  }
 }

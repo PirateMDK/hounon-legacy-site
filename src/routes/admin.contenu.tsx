@@ -11,6 +11,7 @@ const TABS = [
   "Biographie",
   "Hommage au Père",
   "Bannière Promo",
+  "Message défilant",
   "Informations Contact",
   "Galerie & Médias",
 ] as const;
@@ -85,6 +86,30 @@ function ContentAdmin() {
             },
           ]}
         />
+      )}
+
+      {tab === "Message défilant" && (
+        <div className="space-y-3">
+          <SiteContentEditor
+            contentKey="ticker_banner"
+            title="Message défilant (sous le menu, sur toutes les pages)"
+            fields={[
+              { key: "visible", label: "Message visible", type: "boolean" },
+              {
+                key: "text",
+                label: "Message (ex : Joyeux Noël ✦ Bonne et heureuse année 2027)",
+              },
+              {
+                key: "until",
+                label: "Disparaît automatiquement après le (format AAAA-MM-JJ, ex : 2027-01-15)",
+              },
+            ]}
+          />
+          <p className="text-sand text-sm">
+            Tant que rien n'est enregistré ici, le message de fêtes par défaut s'affiche jusqu'au 15
+            janvier 2027.
+          </p>
+        </div>
       )}
 
       {tab === "Informations Contact" && (

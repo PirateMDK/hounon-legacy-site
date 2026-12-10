@@ -6,6 +6,9 @@ import { Menu, X, MessageCircle, Mail, MapPin, Globe, Facebook } from "lucide-re
 import logoCncvb from "@/assets/logo-cncvb.png";
 import logoMinistere from "@/assets/logo-ministere.png";
 import flagBenin from "@/assets/flag-benin.png";
+import logoEmblem from "@/assets/logo-emblem.png";
+import logoHounon from "@/assets/logo-hounon.png";
+import SeasonTicker from "@/components/SeasonTicker";
 
 const WA_NUMBER = "2290145237071";
 const WA_DISPLAY = "+2290145237071";
@@ -74,14 +77,27 @@ export function Header() {
   const items = nav ?? FALLBACK_NAV;
   return (
     <header className="nav-blur fixed top-0 left-0 right-0 z-40">
-      <div className="mx-auto max-w-7xl px-6 py-4 flex items-center justify-between">
-        <Link to="/" className="flex flex-col leading-tight" onClick={() => setOpen(false)}>
-          <span className="font-display text-base sm:text-lg text-gold tracking-widest">
-            HOUNON PROPRE
+      <div className="mx-auto max-w-[84rem] px-6 py-2 min-h-[79px] flex items-center justify-between gap-4">
+        <Link
+          to="/"
+          className="flex items-center gap-3 shrink-0 whitespace-nowrap"
+          onClick={() => setOpen(false)}
+        >
+          <img
+            src={logoEmblem}
+            alt="Logo Hounon Propre"
+            width={56}
+            height={56}
+            className="h-12 w-12 sm:h-14 sm:w-14 object-contain"
+          />
+          <span className="flex flex-col leading-tight">
+            <span className="font-display text-base sm:text-lg text-gold tracking-widest">
+              HOUNON PROPRE
+            </span>
+            <span className="font-italic-serif text-sm text-sand">KINWAHO HOUNGUEVI DJIMA</span>
           </span>
-          <span className="font-italic-serif text-xs text-sand">KINWAHO HOUNGUEVI DJIMA</span>
         </Link>
-        <nav className="hidden lg:flex items-center gap-1">
+        <nav className="hidden xl:flex items-center">
           {items.map((n) => (
             <NavLink
               key={n.url + n.label}
@@ -93,7 +109,7 @@ export function Header() {
           ))}
         </nav>
         <button
-          className="lg:hidden text-gold"
+          className="xl:hidden text-gold"
           onClick={() => setOpen((o) => !o)}
           aria-label="Menu"
         >
@@ -101,7 +117,7 @@ export function Header() {
         </button>
       </div>
       {open && (
-        <nav className="lg:hidden border-t border-border bg-background/95 px-6 py-4 flex flex-col gap-2">
+        <nav className="xl:hidden border-t border-border bg-background/95 px-6 py-4 flex flex-col gap-2">
           {items.map((n) => (
             <NavLink
               key={n.url + n.label}
@@ -125,7 +141,14 @@ export function Footer() {
     <footer className="border-t border-border mt-24 pt-16 pb-8 bg-card/40">
       <div className="mx-auto max-w-7xl px-6 grid md:grid-cols-3 gap-10">
         <div>
-          <h3 className="font-display text-xl text-gold mb-3">HOUNON PROPRE</h3>
+          <h3 className="sr-only">HOUNON PROPRE</h3>
+          <img
+            src={logoHounon}
+            alt="Logo Hounon Propre"
+            width={176}
+            height={176}
+            className="h-44 w-44 object-contain -ml-3 mb-1"
+          />
           <p className="font-italic-serif text-sand text-sm">
             Là où la médecine moderne s'arrête,
             <br />
@@ -261,8 +284,9 @@ export default function SiteLayout() {
   // Scroll restoration suppression for anchor refresh
   useEffect(() => {}, []);
   return (
-    <div className="min-h-screen flex flex-col pt-20">
+    <div className="site-public min-h-screen flex flex-col pt-20">
       <Header />
+      <SeasonTicker />
       <main className="flex-1">
         <Outlet />
       </main>
